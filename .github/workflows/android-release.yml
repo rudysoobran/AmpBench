@@ -49,7 +49,8 @@ jobs:
           y
           y
           EOF
-          "$sdkmanager" --sdk_root="$sdk_root" "platforms;android-37"
+          "$sdkmanager" --sdk_root="$sdk_root" --list --channel=3 | sed -n '/platforms;android-3[567]/p'
+          "$sdkmanager" --sdk_root="$sdk_root" --channel=3 "platforms;android-37"
       - name: Create build signing key
         run: |
           keytool -genkeypair -alias androiddebugkey -keyalg RSA -keysize 2048 \
