@@ -55,7 +55,7 @@ jobs:
         run: |
           keytool -genkeypair -alias androiddebugkey -keyalg RSA -keysize 2048 \
             -validity 10000 -storepass android -keypass android \
-            -keystore app/debug.keystore \
+            -keystore debug.keystore \
             -dname "CN=Android Debug,O=Android,C=US"
       - name: Build APK
         run: ./gradlew --no-daemon assembleDebug
