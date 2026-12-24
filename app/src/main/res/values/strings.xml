@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">AmpBench</string>
+    <string name="nav_workbench">Workbench</string>
+    <string name="nav_calculators">Calc</string>
+    <string name="nav_transistors">Parts</string>
+    <string name="workbench_subtitle">Circuit Designer &amp; Lab</string>
+    <string name="saved_designs">Saved Designs</string>
+    <string name="save_design">Save Design</string>
+    <string name="reset_preset">Reset Preset</string>
+    <string name="expand_schematic">Expand Schematic</string>
+    <string name="freq_response_title">Frequency Response</string>
+    <string name="phase_overlay">Phase (°)</string>
+    <string name="recommended_parts">Recommended Components</string>
+    <string name="apply_recommended">Apply E24 Values</string>
+    <string name="open_datasheet">Open Datasheet</string>
+    <string name="search_datasheet">Web Lookup</string>
+    <string name="copy_part">Copy Part #</string>
+    <string name="transistor_db_title">Transistor Finder</string>
+    <string name="transistor_search_hint">Search part, package, role…</string>
+    <string name="filter_safe_for_circuit">Safe for active rails</string>
+    <string name="no_saved_designs">No saved designs yet</string>
+    <string name="no_saved_designs_tip">Tune any circuit on the Workbench and tap Save to keep your custom voltage and component setups.</string>
+    <string name="no_transistors_found">No matching transistors</string>
+    <string name="no_transistors_tip">Try clearing the active-rail filter or searching a different polarity or package.</string>
+    <string name="error_no_browser">No browser available to open datasheet link.</string>
+</resources>

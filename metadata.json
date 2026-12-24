@@ -1,0 +1,6 @@
+{
+  "name": "AmpBench",
+  "description": "Audio amplifier circuit designer and calculator with editable voltages, real-time frequency response graphs, component value recommendations, and transistor substitutions with datasheet lookups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
