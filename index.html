@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10161b">
+    <meta name="description" content="AmpBench audio amplifier circuit workbench and electronics calculators.">
+    <title>AmpBench — Audio Circuit Workbench</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="AmpBench home">
+        <span class="brand-mark" aria-hidden="true">≋</span>
+        <span><strong>AmpBench</strong><small>AUDIO CIRCUIT WORKBENCH</small></span>
+      </a>
+      <div class="header-actions">
+        <span id="rail-status" class="rail-status"><i></i><span>±35 V</span></span>
+        <a class="button button-small" href="https://github.com/rudysoobran/AmpBench/releases/latest/download/AmpBench.apk">Get Android APK</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-heading">
+        <div><p class="eyebrow">BENCHTOP / DESIGN TOOLS</p><h1>Build better <span>audio circuits.</span></h1></div>
+        <p class="intro">Explore amplifier topologies, tune operating conditions, and check the numbers before you reach for the soldering iron.</p>
+      </div>
+
+      <nav class="tabs" aria-label="App sections">
+        <button class="tab active" data-page="workbench">⌁ <span>Workbench</span></button>
+        <button class="tab" data-page="calculators">∑ <span>Calculators</span></button>
+        <button class="tab" data-page="download">↓ <span>Download</span></button>
+      </nav>
+
+      <section id="workbench-page" class="page active" aria-label="Circuit workbench">
+        <div class="preset-row">
+          <div><p class="eyebrow">PRE-BUILT TOPOLOGIES</p><div id="preset-list" class="preset-list"></div></div>
+          <button id="save-design" class="button button-quiet">＋ Save design</button>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel controls-panel">
+            <div class="panel-heading"><div><p class="eyebrow">LIVE CONFIGURATION</p><h2 id="topology-title">Class-AB Push-Pull</h2></div><button id="reset-design" class="icon-button" title="Reset preset">↺</button></div>
+            <p id="topology-description" class="muted"></p>
+            <div class="control-grid">
+              <label>Supply rail <span id="supply-value" class="value"></span><input id="supply" type="range"></label>
+              <label>Load impedance <span id="load-value" class="value"></span><input id="load" type="range" min="2" max="32" step="1"></label>
+              <label>Input signal <span id="input-value" class="value"></span><input id="input" type="range" min="10" max="2500" step="5"></label>
+              <label>Target gain <span id="gain-value" class="value"></span><input id="gain" type="range" min="0" max="50" step="1"></label>
+              <label>Input capacitor <span id="cin-value" class="value"></span><input id="cin" type="range" min="0.1" max="220" step="0.1"></label>
+              <label>Output capacitor <span id="cout-value" class="value"></span><input id="cout" type="range" min="1" max="4700" step="1"></label>
+            </div>
+            <div class="actions-row"><button id="apply-caps" class="button">Apply recommended capacitors</button><span id="save-count" class="muted"></span></div>
+            <div id="saved-designs" class="saved-list" hidden></div>
+          </section>
+
+          <section class="panel telemetry-panel">
+            <div class="panel-heading"><div><p class="eyebrow">LIVE TELEMETRY</p><h2>Output analysis</h2></div><span id="clip-badge" class="status-badge safe">WITHIN RAILS</span></div>
+            <div class="metrics-grid">
+              <article class="metric"><span>Output RMS</span><strong id="metric-power">—</strong><small id="metric-maxpower">—</small></article>
+              <article class="metric"><span>Voltage gain</span><strong id="metric-gain">—</strong><small id="metric-vpp">—</small></article>
+              <article class="metric"><span>Low cutoff</span><strong id="metric-low">—</strong><small>−3 dB estimate</small></article>
+              <article class="metric"><span>High cutoff</span><strong id="metric-high">—</strong><small>−3 dB estimate</small></article>
+            </div>
+            <div class="chart-heading"><span>FREQUENCY RESPONSE</span><button id="phase-toggle" class="text-button">Show phase</button></div>
+            <div id="response-chart" class="chart-wrap" role="img" aria-label="Frequency response chart"></div>
+            <div id="safety-note" class="safety-note"></div>
+          </section>
+
+          <section class="panel recommendations-panel">
+            <div class="panel-heading"><div><p class="eyebrow">PARTS BENCH</p><h2>Suggested values</h2></div><span class="mini-label">E-SERIES</span></div>
+            <div id="recommendations" class="recommendation-list"></div>
+          </section>
+          <section class="panel bias-panel">
+            <div class="panel-heading"><div><p class="eyebrow">OPERATING POINT</p><h2>Bench notes</h2></div><span class="mini-label">ESTIMATED</span></div>
+            <div id="bench-notes" class="notes-grid"></div>
+            <p class="disclaimer">Simulation estimates are for design exploration. Verify component ratings, thermal limits, and stability in hardware.</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="calculators-page" class="page" aria-label="Electronics calculators" hidden>
+        <div class="calculator-layout">
+          <section class="panel calculator-picker">
+            <p class="eyebrow">BENCHTOP CALCULATORS</p>
+            <div class="calculator-tabs" role="tablist">
+              <button class="calc-tab active" data-calc="power">Power &amp; rail</button>
+              <button class="calc-tab" data-calc="caps">Coupling caps</button>
+              <button class="calc-tab" data-calc="bias">BJT bias</button>
+              <button class="calc-tab" data-calc="zobel">Zobel network</button>
+              <button class="calc-tab" data-calc="thermal">Heatsink</button>
+            </div>
+          </section>
+          <section id="calculator-card" class="panel calculator-card"></section>
+        </div>
+      </section>
+
+      <section id="download-page" class="page" aria-label="Download AmpBench" hidden>
+        <div class="download-layout">
+          <section class="panel download-card">
+            <p class="eyebrow">AMPBENCH FOR ANDROID</p>
+            <h2>Take the workbench with you.</h2>
+            <p class="muted">Install the latest AmpBench APK on an Android device, or keep using this browser version on Linux Mint and Chrome.</p>
+            <a class="button button-download" href="https://github.com/rudysoobran/AmpBench/releases/latest/download/AmpBench.apk">↓ Download APK</a>
+            <p class="download-meta">Android 7.0+ · Direct download from GitHub Releases</p>
+          </section>
+          <section class="panel qr-card">
+            <p class="eyebrow">SCAN TO INSTALL</p>
+            <a href="https://github.com/rudysoobran/AmpBench/releases/latest/download/AmpBench.apk" aria-label="Open the AmpBench APK download link"><img id="download-qr" src="./download-qr.png" alt="QR code linking to the AmpBench Android APK" width="240" height="240"></a>
+            <a class="text-link" href="./download-qr.png" download>AmpBench APK QR code (PNG) ↓</a>
+            <a id="qr-open-link" class="text-link" href="https://github.com/rudysoobran/AmpBench/releases/latest/download/AmpBench.apk">Open APK download link ↗</a>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer><span>AMPBENCH / AUDIO CIRCUIT WORKBENCH</span><a href="https://github.com/rudysoobran/AmpBench">Open source on GitHub ↗</a></footer>
+  </body>
+</html>
